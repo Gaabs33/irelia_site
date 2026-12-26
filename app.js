@@ -171,3 +171,52 @@ if('IntersectionObserver' in window && !reduceMotion.matches){
  },{threshold:.10,rootMargin:'0px 0px -28px 0px'});
  document.querySelectorAll('.scroll-reveal').forEach(el=>observer.observe(el));
 }else document.querySelectorAll('.scroll-reveal').forEach(el=>el.classList.add('in-view'));
+
+
+/* Cinematic blade-dance opening: user-skippable and replayable.
+   The rest of the page is kept accessible if motion is disabled. */
+(function initBladeIntro(){
+ const intro=byId('blade-intro');
+ const skip=byId('intro-skip');
+ const replay=byId('intro-replay');
+ if(!intro)return;
+ if(reduceMotion.matches){intro.hidden=true;return;}
+ let finishTimer=0,removeTimer=0;
+ let playing=false;
+ function finish(){
+   if(!playing)return;
+   playing=false;
+   window.clearTimeout(finishTimer);
+   intro.classList.add('is-finishing');
+   site.inert=false;
+   document.body.classList.remove('intro-active');
+   removeTimer=window.setTimeout(()=>{intro.hidden=true;intro.classList.remove('is-playing','is-finishing')},280);
+ }
+ function start(){
+   window.clearTimeout(finishTimer);window.clearTimeout(removeTimer);
+   playing=true;
+   intro.hidden=false;
+   intro.classList.remove('is-playing','is-finishing');
+   site.inert=true;
+   document.body.classList.add('intro-active');
+   // Force a new animation timeline on replay without cloning interactive nodes.
+   void intro.offsetWidth;
+   requestAnimationFrame(()=>intro.classList.add('is-playing'));
+   finishTimer=window.setTimeout(finish,3300);
+ }
+ skip?.addEventListener('click',finish);
+ replay?.addEventListener('click',()=>{
+   if(reduceMotion.matches)return;
+   window.scrollTo({top:0,behavior:'instant'});
+   start();
+ });
+ document.addEventListener('keydown',event=>{
+   if(!playing)return;
+   if(event.key==='Escape'){event.preventDefault();finish();}
+ });
+ document.addEventListener('visibilitychange',()=>{
+   // If the tab is backgrounded halfway through, never leave an invisible mask.
+   if(document.hidden&&playing)finish();
+ });
+ start();
+})();
