@@ -34,3 +34,12 @@ Acesse `http://localhost:8080`.
 As splash arts são carregadas do CDN Data Dragon da Riot Games. Os preços de RP são **referências históricas**, não preços sincronizados com a loja do cliente; algumas skins de Prestígio não são vendidas por RP. As histórias são sinopses editoriais inspiradas nos universos das skins. Os vídeos pertencem aos criadores indicados nas páginas do YouTube e são incorporados por `youtube-nocookie.com` apenas após interação do visitante.
 
 Projeto de fã não oficial, não afiliado nem endossado pela Riot Games. League of Legends, Irelia e os respectivos recursos visuais pertencem à Riot Games.
+
+
+## Abertura cinematográfica (V4)
+
+- Na abertura, três lâminas estilizadas cruzam a tela e rasgam um véu escuro, revelando a skin selecionada.
+- É possível pular pelo botão **PULAR ABERTURA** ou pela tecla **Esc**.
+- O rodapé inclui **REVER ABERTURA** para reproduzir novamente sem recarregar.
+- A animação é feita com CSS + SVG local (sem áudio, sem vídeos pesados e sem dependências).
+- A preferência do sistema `prefers-reduced-motion` desativa a abertura automaticamente.
