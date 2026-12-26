@@ -442,3 +442,33 @@ body.intro-active{overflow:hidden;}
 @media(max-width:400px){
   .intro-brand strong{font-size:clamp(26px,7.8vw,34px)}
 }
+
+
+/* V4.2 · sound opt-in for the blade-cut opening. */
+.intro-sound{
+  position:absolute;z-index:20;
+  left:clamp(18px,4vw,62px);
+  bottom:max(34px,calc(env(safe-area-inset-bottom) + 20px));
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:40px;padding:11px 15px;
+  border:1px solid rgba(195,229,247,.36);
+  border-radius:2px;
+  background:rgba(5,12,21,.73);color:#e6f5ff;
+  font:700 10px/1.2 'DM Sans',sans-serif;
+  letter-spacing:.12em;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:background .2s,border-color .2s,color .2s,box-shadow .2s;
+}
+.intro-sound:hover,.intro-sound:focus-visible{
+  background:rgba(181,215,231,.18);border-color:#d0ebff;
+  box-shadow:0 0 24px rgba(142,215,255,.18);outline-offset:4px;
+}
+.intro-sound[aria-pressed="true"]{color:#fff;border-color:#91d8fa;background:rgba(24,77,99,.7)}
+.intro-corner--left{bottom:91px}
+.blade-intro.is-playing .intro-sound{animation:intro-ui-fade .35s ease 2.03s both}
+.blade-intro.is-finishing .intro-sound{pointer-events:none}
+@media(max-width:480px){
+  .intro-sound,.intro-skip{font-size:9px;letter-spacing:.06em;padding:11px 10px;min-height:42px}
+  .intro-skip span{margin-left:5px}
+}
+@media(prefers-reduced-motion:reduce){.intro-sound{display:none!important}}
