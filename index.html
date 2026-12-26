@@ -16,6 +16,37 @@
   <script src="./app.js" defer></script>
 </head>
 <body>
+ <!-- Blade Dance: short, skippable, CSS-driven opening sequence. -->
+ <div id="blade-intro" class="blade-intro" role="region" aria-label="Abertura cinematográfica da Dançarina das Lâminas">
+   <div class="intro-panel intro-panel--upper" aria-hidden="true"></div>
+   <div class="intro-panel intro-panel--lower" aria-hidden="true"></div>
+   <div class="intro-pattern" aria-hidden="true"></div>
+   <div class="intro-halo" aria-hidden="true"></div>
+   <div class="intro-brand" aria-hidden="true">
+     <div class="intro-brand-symbol"><span>◆</span><span>✦</span><span>◆</span></div>
+     <span class="intro-brand-eyebrow">IONIA &nbsp; / &nbsp; THE BLADE ARCHIVE</span>
+     <strong>O INÍCIO <em>DA DANÇA</em></strong>
+     <span class="intro-brand-byline">UMA LÂMINA. INFINITOS UNIVERSOS.</span>
+   </div>
+   <div class="intro-cut intro-cut--one" aria-hidden="true"></div>
+   <div class="intro-cut intro-cut--two" aria-hidden="true"></div>
+   <div class="intro-cut intro-cut--three" aria-hidden="true"></div>
+   <div class="intro-blade intro-blade--one" aria-hidden="true">
+     <svg viewBox="0 0 460 118" focusable="false"><defs><linearGradient id="blade-metal-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f7ffff"/><stop offset="38%" stop-color="#d3e6f2"/><stop offset="78%" stop-color="#7d9db1"/><stop offset="100%" stop-color="#253c51"/></linearGradient></defs><path d="M8 82 Q118 42 269 17 L447 5 Q371 51 263 78 Q98 105 8 82Z" fill="url(#blade-metal-a)"/><path d="M9 82 Q153 55 447 5" fill="none" stroke="#ffffff" stroke-width="2.1" opacity=".95"/><path d="M11 83 Q162 95 281 66" stroke="#a3e9ff" stroke-width="3" opacity=".73"/></svg>
+   </div>
+   <div class="intro-blade intro-blade--two" aria-hidden="true">
+     <svg viewBox="0 0 460 118" focusable="false"><defs><linearGradient id="blade-metal-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff5d8"/><stop offset="42%" stop-color="#e8d5ad"/><stop offset="85%" stop-color="#aa9073"/><stop offset="100%" stop-color="#5f4751"/></linearGradient></defs><path d="M8 82 Q116 43 269 17 L447 5 Q371 51 263 78 Q98 105 8 82Z" fill="url(#blade-metal-b)"/><path d="M9 82 Q153 55 447 5" fill="none" stroke="#fffbeb" stroke-width="2.2" opacity=".96"/><path d="M11 83 Q162 95 281 66" stroke="#ffe0a7" stroke-width="3.2" opacity=".8"/></svg>
+   </div>
+   <div class="intro-blade intro-blade--three" aria-hidden="true">
+     <svg viewBox="0 0 460 118" focusable="false"><path d="M8 82 Q118 42 269 17 L447 5 Q371 51 263 78 Q98 105 8 82Z" fill="#d9eff8"/><path d="M9 82 Q153 55 447 5" fill="none" stroke="#ffffff" stroke-width="2.4"/><path d="M11 83 Q162 95 281 66" fill="none" stroke="#79d6f0" stroke-width="3"/></svg>
+   </div>
+   <div class="intro-shock" aria-hidden="true"></div>
+   <div class="intro-shards" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <button id="intro-skip" class="intro-skip" type="button" aria-label="Pular animação de abertura">PULAR ABERTURA <span>ESC ↗</span></button>
+   <span class="intro-corner intro-corner--left" aria-hidden="true">THE BLADE DANCER / 01</span>
+   <span class="intro-corner intro-corner--right" aria-hidden="true">✦ &nbsp; FOR IONIA</span>
+ </div>
+ <noscript><style>.blade-intro{display:none!important}</style></noscript>
  <div class="site" id="site">
    <header class="site-header">
      <a href="#inicio" class="wordmark" aria-label="The Blade Archive — início"><span class="logo-sign" aria-hidden="true">✧</span><span>THE BLADE <em>ARCHIVE</em><small>AN IRELIA FAN EXPERIENCE</small></span></a>
@@ -79,7 +110,7 @@
 
      <section class="final-quote scroll-reveal"><div class="page-width"><span class="quote-star">✦</span><blockquote>“Não importa a distância.<br/><i>Nunca me esquecerei de Ionia.</i>”</blockquote><p>— IRELIA, A DANÇARINA DAS LÂMINAS</p></div></section>
    </main>
-   <footer class="footer"><div class="page-width footer-inner"><div class="wordmark foot-wordmark"><span class="logo-sign">✧</span><span>THE BLADE <em>ARCHIVE</em><small>AN IRELIA FAN EXPERIENCE</small></span></div><p>Homenagem de fã não oficial, sem afiliação ou endosso da Riot Games. League of Legends, Irelia e suas artes são propriedade da Riot Games.</p><a href="#inicio">VOLTAR AO TOPO ↑</a></div></footer>
+   <footer class="footer"><div class="page-width footer-inner"><div class="wordmark foot-wordmark"><span class="logo-sign">✧</span><span>THE BLADE <em>ARCHIVE</em><small>AN IRELIA FAN EXPERIENCE</small></span></div><p>Homenagem de fã não oficial, sem afiliação ou endosso da Riot Games. League of Legends, Irelia e suas artes são propriedade da Riot Games.</p><button id="intro-replay" class="intro-replay" type="button" aria-label="Rever a animação de abertura">↺ REVER ABERTURA</button><a href="#inicio">VOLTAR AO TOPO ↑</a></div></footer>
  </div>
 </body>
 </html>
