@@ -173,166 +173,49 @@ if('IntersectionObserver' in window && !reduceMotion.matches){
 }else document.querySelectorAll('.scroll-reveal').forEach(el=>el.classList.add('in-view'));
 
 
-/* Cinematic blade-dance opening with optional, original Web Audio effects.
-   Browser autoplay policies mean the first visit stays silent until a click.
-   Each blade gets its own whoosh + metal shimmer, with a final cut impact. */
+/* Cinematic blade-dance opening: user-skippable and replayable.
+   The rest of the page is kept accessible if motion is disabled. */
 (function initBladeIntro(){
  const intro=byId('blade-intro');
  const skip=byId('intro-skip');
  const replay=byId('intro-replay');
- const soundButton=byId('intro-sound');
  if(!intro)return;
  if(reduceMotion.matches){intro.hidden=true;return;}
-
- const AudioContextClass=window.AudioContext||window.webkitAudioContext;
- let audioContext=null,noiseBuffer=null,master=null,soundEnabled=false;
- let playing=false,finishTimer=0,removeTimer=0;
- let voices=[];
-
- function stopVoices(){
-   for(const node of voices){try{node.stop()}catch(_){}}
-   voices=[];
- }
- function prepareSound(){
-   if(!AudioContextClass)return Promise.resolve(false);
-   try{
-     if(!audioContext){
-       audioContext=new AudioContextClass();
-       master=audioContext.createGain();
-       master.gain.value=0.45; // conservative level, no sudden loud blast
-       master.connect(audioContext.destination);
-       const length=Math.ceil(audioContext.sampleRate*.7);
-       noiseBuffer=audioContext.createBuffer(1,length,audioContext.sampleRate);
-       const values=noiseBuffer.getChannelData(0);
-       for(let i=0;i<length;i++)values[i]=(Math.random()*2-1)*.74;
-     }
-     return audioContext.resume().then(()=>{
-       soundEnabled=audioContext.state==='running';
-       if(soundEnabled){
-         soundButton?.setAttribute('aria-pressed','true');
-         soundButton?.setAttribute('aria-label','Desativar som da abertura');
-         if(soundButton)soundButton.textContent='♪ SOM ATIVADO';
-       }
-       return soundEnabled;
-     }).catch(()=>false);
-   }catch(_){return Promise.resolve(false)}
- }
- function slash(at,rate,intensity){
-   // Filtered air displacement: the whoosh travels up through the high end.
-   const noise=audioContext.createBufferSource();
-   noise.buffer=noiseBuffer;
-   noise.playbackRate.value=rate;
-   const filter=audioContext.createBiquadFilter();
-   filter.type='bandpass';filter.Q.value=.62;
-   filter.frequency.setValueAtTime(1200,at);
-   filter.frequency.exponentialRampToValueAtTime(5200,at+.18);
-   const air=audioContext.createGain();
-   air.gain.setValueAtTime(.0001,at);
-   air.gain.exponentialRampToValueAtTime(.19*intensity,at+.075);
-   air.gain.exponentialRampToValueAtTime(.085*intensity,at+.17);
-   air.gain.exponentialRampToValueAtTime(.0001,at+.39);
-   noise.connect(filter);filter.connect(air);air.connect(master);
-   noise.start(at);noise.stop(at+.41);
-   voices.push(noise);
-
-   // Short metallic edge, not a melody.
-   const metal=audioContext.createOscillator();
-   metal.type='triangle';
-   metal.frequency.setValueAtTime(2350*rate,at+.065);
-   metal.frequency.exponentialRampToValueAtTime(750*rate,at+.36);
-   const glint=audioContext.createGain();
-   glint.gain.setValueAtTime(.0001,at+.065);
-   glint.gain.exponentialRampToValueAtTime(.038*intensity,at+.085);
-   glint.gain.exponentialRampToValueAtTime(.0001,at+.37);
-   metal.connect(glint);glint.connect(master);
-   metal.start(at+.065);metal.stop(at+.39);
-   voices.push(metal);
- }
- function finalImpact(at){
-   const noise=audioContext.createBufferSource();noise.buffer=noiseBuffer;
-   const highpass=audioContext.createBiquadFilter();
-   highpass.type='highpass';highpass.frequency.value=1100;
-   const hit=audioContext.createGain();
-   hit.gain.setValueAtTime(.0001,at);
-   hit.gain.exponentialRampToValueAtTime(.24,at+.012);
-   hit.gain.exponentialRampToValueAtTime(.0001,at+.23);
-   noise.connect(highpass);highpass.connect(hit);hit.connect(master);
-   noise.start(at);noise.stop(at+.24);voices.push(noise);
-   const ring=audioContext.createOscillator();
-   ring.type='sine';ring.frequency.setValueAtTime(1080,at);
-   ring.frequency.exponentialRampToValueAtTime(590,at+.55);
-   const gain=audioContext.createGain();
-   gain.gain.setValueAtTime(.0001,at);
-   gain.gain.exponentialRampToValueAtTime(.08,at+.025);
-   gain.gain.exponentialRampToValueAtTime(.0001,at+.57);
-   ring.connect(gain);gain.connect(master);
-   ring.start(at);ring.stop(at+.59);voices.push(ring);
- }
- function score(){
-   if(!soundEnabled||!audioContext||audioContext.state!=='running')return;
-   stopVoices();
-   const t=audioContext.currentTime+.03;
-   // Match CSS blade/cut delays: .64/.77, 1.05/1.15, 1.56/1.70, flash 1.86.
-   slash(t+.70,1.04,1);
-   slash(t+1.10,.87,.92);
-   slash(t+1.63,1.14,1.15);
-   finalImpact(t+1.90);
- }
+ let finishTimer=0,removeTimer=0;
+ let playing=false;
  function finish(){
    if(!playing)return;
    playing=false;
    window.clearTimeout(finishTimer);
-   stopVoices();
    intro.classList.add('is-finishing');
    site.inert=false;
    document.body.classList.remove('intro-active');
-   removeTimer=window.setTimeout(()=>{
-     intro.hidden=true;
-     intro.classList.remove('is-playing','is-finishing');
-   },280);
+   removeTimer=window.setTimeout(()=>{intro.hidden=true;intro.classList.remove('is-playing','is-finishing')},280);
  }
  function start(){
    window.clearTimeout(finishTimer);window.clearTimeout(removeTimer);
-   stopVoices();
    playing=true;
    intro.hidden=false;
    intro.classList.remove('is-playing','is-finishing');
    site.inert=true;
    document.body.classList.add('intro-active');
+   // Force a new animation timeline on replay without cloning interactive nodes.
    void intro.offsetWidth;
-   requestAnimationFrame(()=>{
-     if(!playing)return;
-     intro.classList.add('is-playing');
-     score();
-   });
+   requestAnimationFrame(()=>intro.classList.add('is-playing'));
    finishTimer=window.setTimeout(finish,3300);
  }
- soundButton?.addEventListener('click',()=>{
-   if(soundEnabled){
-     soundEnabled=false;
-     stopVoices();
-     soundButton.textContent='♪ ATIVAR SOM';
-     soundButton.setAttribute('aria-pressed','false');
-     soundButton.setAttribute('aria-label','Ativar som e reiniciar a animação de abertura');
-     return;
-   }
-   prepareSound().then(ok=>{
-     if(ok)start(); // restart so cuts and sound are in perfect sync
-     else if(soundButton)soundButton.textContent='SOM INDISPONÍVEL';
-   });
- });
  skip?.addEventListener('click',finish);
  replay?.addEventListener('click',()=>{
    if(reduceMotion.matches)return;
    window.scrollTo({top:0,behavior:'instant'});
-   // Replay is an explicit gesture, so sound can safely be enabled here.
-   prepareSound().then(()=>start());
+   start();
  });
  document.addEventListener('keydown',event=>{
    if(!playing)return;
    if(event.key==='Escape'){event.preventDefault();finish();}
  });
  document.addEventListener('visibilitychange',()=>{
+   // If the tab is backgrounded halfway through, never leave an invisible mask.
    if(document.hidden&&playing)finish();
  });
  start();
