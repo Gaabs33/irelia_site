@@ -31,6 +31,7 @@ const thumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const $rail = byId('skin-strip');
 let current = 6;
 let transitionToken = 0;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const number = i => String(i+1).padStart(2,'0');
 const getCurrent = () => SKINS[current];
 
@@ -56,7 +57,11 @@ function setColor(s){
   site.style.setProperty('--accent',s.color);
   site.style.setProperty('--accent-rgb',s.rgb);
   site.style.setProperty('--accent-light',s.light);
-  document.querySelector('meta[name="theme-color"]').setAttribute('content','#090e16');
+  const [r,g,b] = s.rgb.split(',').map(Number);
+  // A dark, skin-specific tint follows the entire site, not only the hero.
+  const tint = [r,g,b].map(v=>Math.round(v*0.19+8*0.81));
+  site.style.setProperty('--surface-tint',tint.join(','));
+  document.querySelector('meta[name="theme-color"]').setAttribute('content',`rgb(${tint.join(',')})`);
 }
 function resetVideo(s){
  const player=byId('video-player');player.replaceChildren();player.hidden=true;
@@ -84,21 +89,33 @@ function selectSkin(index,{scroll=true}={}){
  });
  const active = document.querySelector('.skin-card.active');
  if(active){
-   if(scroll) active.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest',inline:'center'});
-   else $rail.scrollLeft = active.offsetLeft - $rail.offsetLeft - ($rail.clientWidth-active.offsetWidth)/2;
+   const targetX = active.offsetLeft - $rail.offsetLeft - ($rail.clientWidth-active.offsetWidth)/2;
+   if(scroll) $rail.scrollTo({left:targetX,behavior:reduceMotion.matches?'auto':'smooth'});
+   else $rail.scrollLeft = targetX;
  }
  const figure=byId('hero-figure'),lore=byId('lore-image'),blur=byId('scene-blur');
  figure.classList.add('is-changing');lore.classList.add('is-changing');
+ // Small staggered entrance for copy; never animate if the visitor opts out.
+ if(!reduceMotion.matches){
+   [byId('hero-skin-title'),byId('hero-quote'),byId('story-body'),byId('video-skin')].forEach((el,i)=>{
+     if(el?.animate) el.animate([{opacity:.3,transform:'translateY(8px)',filter:'blur(3px)'},{opacity:1,transform:'translateY(0)',filter:'blur(0)'}],{duration:480,delay:i*50,easing:'cubic-bezier(.22,1,.36,1)'});
+   });
+ }
+ blur.classList.add('is-transitioning');
  const nextImage=new Image();
  const apply=()=>{
    if(token!==transitionToken)return;
    byId('hero-art').src=splash(s.id);
    lore.src=splash(s.id);lore.alt=`Splash art de ${s.name}`;
    blur.style.backgroundImage=`url("${splash(s.id)}")`;
-   window.requestAnimationFrame(()=>{figure.classList.remove('is-changing');lore.classList.remove('is-changing')});
+   window.requestAnimationFrame(()=>{
+     figure.classList.remove('is-changing');lore.classList.remove('is-changing');
+     blur.classList.remove('is-transitioning');
+     figure.classList.remove('figure-arriving');void figure.offsetWidth;figure.classList.add('figure-arriving');
+   });
  };
  nextImage.onload=apply;
- nextImage.onerror=()=>{if(token===transitionToken){figure.classList.remove('is-changing');lore.classList.remove('is-changing')}};
+ nextImage.onerror=()=>{if(token===transitionToken){figure.classList.remove('is-changing');lore.classList.remove('is-changing');blur.classList.remove('is-transitioning')}};
  nextImage.src=splash(s.id);
  if(nextImage.complete&&nextImage.naturalWidth>0)apply();
 }
@@ -123,3 +140,34 @@ window.addEventListener('keydown',ev=>{
 text('hero-total',String(SKINS.length).padStart(2,'0'));
 text('collection-count',`${SKINS.length} VISUAIS · 01 LENDA`);
 buildRail();selectSkin(current,{scroll:false});
+
+// Subtle pointer-driven motion in the hero. The blur remains a background,
+// while the sharp illustration reacts independently above it.
+const hero=byId('inicio');
+if(hero && !reduceMotion.matches && window.matchMedia('(pointer: fine)').matches){
+  let frame=0;
+  hero.addEventListener('pointermove',event=>{
+    if(frame) return;
+    frame=requestAnimationFrame(()=>{
+      const rect=hero.getBoundingClientRect();
+      const x=(event.clientX-rect.left)/rect.width-.5;
+      const y=(event.clientY-rect.top)/rect.height-.5;
+      hero.style.setProperty('--parallax-x',`${(x*15).toFixed(1)}px`);
+      hero.style.setProperty('--parallax-y',`${(y*11).toFixed(1)}px`);
+      hero.style.setProperty('--glow-x',`${((x+.5)*100).toFixed(1)}%`);
+      hero.style.setProperty('--glow-y',`${((y+.5)*100).toFixed(1)}%`);
+      frame=0;
+    });
+  },{passive:true});
+  hero.addEventListener('pointerleave',()=>{
+    hero.style.setProperty('--parallax-x','0px');
+    hero.style.setProperty('--parallax-y','0px');
+  });
+}
+// Lazy scroll reveal with an accessible static fallback.
+if('IntersectionObserver' in window && !reduceMotion.matches){
+ const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');observer.unobserve(entry.target);}});
+ },{threshold:.10,rootMargin:'0px 0px -28px 0px'});
+ document.querySelectorAll('.scroll-reveal').forEach(el=>observer.observe(el));
+}else document.querySelectorAll('.scroll-reveal').forEach(el=>el.classList.add('in-view'));
