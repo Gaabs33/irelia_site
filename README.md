@@ -41,8 +41,5 @@ Projeto de fã não oficial, não afiliado nem endossado pela Riot Games. League
 - Na abertura, três lâminas estilizadas cruzam a tela e rasgam um véu escuro, revelando a skin selecionada.
 - É possível pular pelo botão **PULAR ABERTURA** ou pela tecla **Esc**.
 - O rodapé inclui **REVER ABERTURA** para reproduzir novamente sem recarregar.
-- A animação é feita com CSS + SVG local, sem vídeos pesados nem bibliotecas externas.
-- **Som opcional (V4.2):** o botão **ATIVAR SOM** reinicia a abertura e sincroniza três efeitos originais de lâmina (whoosh metálico) e um impacto final. Os efeitos são sintetizados via Web Audio API, sem arquivos externos, em volume moderado.
-- No primeiro acesso a animação toca silenciosa por causa das políticas de reprodução automática dos navegadores; **REVER ABERTURA COM SOM** no rodapé também permite ativar o áudio. O botão da abertura permite silenciar novamente.
-- Pular a abertura interrompe imediatamente os sons em andamento.
+- A animação é feita com CSS + SVG local (sem áudio, sem vídeos pesados e sem dependências).
 - A preferência do sistema `prefers-reduced-motion` desativa a abertura automaticamente.
