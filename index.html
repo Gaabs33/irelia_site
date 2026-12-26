@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#080c13" />
+  <meta property="og:title" content="IRELIA — The Blade Archive" />
+  <meta property="og:description" content="17 visuais. Uma lenda. Escolha uma skin e descubra o universo, a arte e o spotlight da Dançarina das Lâminas." />
   <meta name="description" content="Uma homenagem interativa à Irelia, a Dançarina das Lâminas. Explore skins, universos, valores em RP e vídeos individuais de gameplay." />
   <title>IRELIA · The Blade Archive</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,34 +32,33 @@
          <div class="scene-scrim"></div>
          <div class="scene-grid"></div>
          <div class="glow-orb"></div>
+         <div class="floating-blades"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+         <div class="scene-haze"></div>
        </div>
-       <div class="hero-marquee" aria-hidden="true">IRELIA</div>
+       <div class="hero-marquee" aria-hidden="true">IRELIA</div><div class="hero-shine" aria-hidden="true"></div>
        <div class="hero-inner page-width">
          <div class="hero-content" id="hero-content">
            <div class="eyebrow"><span class="line"></span> A DANÇARINA DAS LÂMINAS <span class="eyebrow-star">✦</span> UNIVERSOS PARALELOS</div>
-           <div class="hero-series"><span>01</span><span class="mini-rule"></span><span>O ARQUIVO DAS LÂMINAS</span></div>
+           <div class="hero-series"><span>✦ 01</span><span class="mini-rule"></span><span>O ARQUIVO DAS LÂMINAS</span></div>
            <h1 id="hero-title">IRELIA<span class="title-period">.</span></h1>
-           <div class="title-decoration"><span></span><b id="hero-skin-title">ESPADA DIVINA</b><span></span></div>
+           <div class="title-decoration"><span></span><b id="hero-skin-title" aria-live="polite">ESPADA DIVINA</b><span></span></div>
            <p id="hero-quote" class="hero-quote">Entre os céus e a terra, uma lenda toma forma.</p>
            <p class="hero-description">Uma guerreira. Infinitas histórias. Explore cada versão de Irelia, do primeiro traço ao último fio de sua lâmina.</p>
-           <div class="hero-actions"><a class="btn-primary" href="#colecao">EXPLORAR SKINS <span aria-hidden="true">↗</span></a><a href="#spotlight" class="btn-quiet"><span class="play-outline">▶</span> VER IN-GAME</a></div>
+           <div class="hero-actions"><a class="btn-primary" href="#colecao">ESCOLHER SKIN <span aria-hidden="true">↘</span></a><a href="#spotlight" class="btn-quiet"><span class="play-outline">▶</span> VER IN-GAME</a></div>
          </div>
          <div class="hero-side-label" aria-hidden="true"><span>THE BLADE ARCHIVE / 2026</span><span class="vertical-rule"></span><span id="side-skin">SKIN 07 / 17</span></div>
-         <div class="hero-bottom"><div class="hero-index"><span id="hero-current">07</span><span class="index-divider"></span><span id="hero-total">17</span><span class="hero-index-label">ARQUIVOS</span></div><div class="hero-scroll">DESÇA PARA EXPLORAR <span aria-hidden="true">↓</span></div><span class="hero-chapter">THE MANY FACES OF IRELIA</span></div>
+         <div class="hero-bottom" aria-hidden="true"><div class="hero-index"><span id="hero-current">07</span><span class="index-divider"></span><span id="hero-total">17</span><span class="hero-index-label">ARQUIVOS</span></div><div class="hero-scroll">DESÇA PARA EXPLORAR <span>↓</span></div><span class="hero-chapter">THE MANY FACES OF IRELIA</span></div>
+       </div>
+       <!-- The collection lives ON TOP of the selected skin artwork. -->
+       <div class="hero-gallery page-width" id="colecao" aria-labelledby="collection-title">
+         <div class="gallery-topline"><span class="gallery-kicker"><span class="gallery-pulse"></span> THE BLADE COLLECTION <span class="gallery-slash">/</span> <span id="collection-count">17 VISUAIS · 01 LENDA</span></span><span class="gallery-right-label">SELECIONE UMA SKIN PARA TRANSFORMAR A EXPERIÊNCIA</span></div>
+         <div class="gallery-head"><div><h2 id="collection-title">ESCOLHA SEU <em>UNIVERSO.</em></h2><p>Cada lâmina, uma história diferente.</p></div><div class="gallery-commands"><span id="rail-position" aria-live="polite">07 / 17</span><button id="previous-skin" type="button" aria-label="Selecionar skin anterior">←</button><button id="next-skin" type="button" aria-label="Selecionar próxima skin">→</button></div></div>
+         <div class="skin-strip" id="skin-strip" role="group" aria-label="Seleção das skins de Irelia"><p>Carregando coleção...</p></div>
+         <div class="gallery-bottom"><span>✧ ARTE OFICIAL · RIOT GAMES</span><span>DESLIZE PARA VER TODAS AS SKINS <span class="gallery-arrow">→</span></span></div>
        </div>
      </section>
 
-     <section class="collection section-shell" id="colecao" aria-labelledby="collection-title">
-       <div class="page-width">
-         <div class="section-kicker"><span>01 / SELEÇÃO</span><span class="section-kicker-line"></span><span id="collection-count">17 SKINS · 01 LENDA</span></div>
-         <div class="section-head"><div><p class="gold-overline">THE SKIN COLLECTION</p><h2 id="collection-title">Escolha um <i>universo.</i></h2></div><p class="section-intro">Cada aparência guarda um novo mundo. Selecione uma skin e veja toda a experiência se transformar.</p></div>
-         <div class="skin-list-top"><span><span class="little-diamond">◆</span> SELECIONE UM VISUAL</span><div class="rail-arrows"><button id="previous-skin" aria-label="Skin anterior">←</button><button id="next-skin" aria-label="Próxima skin">→</button></div></div>
-         <div class="skin-strip" id="skin-strip" role="group" aria-label="Skins de Irelia"><p>Carregando a coleção...</p></div>
-         <div class="rail-bottom"><span>◈ SPLASH ARTS · RIOT GAMES</span><span id="rail-position">07 / 17</span></div>
-       </div>
-     </section>
-
-     <section class="lore section-shell" id="historia" aria-labelledby="story-heading">
+     <section class="lore section-shell scroll-reveal" id="historia" aria-labelledby="story-heading">
        <div class="page-width">
          <div class="section-kicker"><span>02 / HISTÓRIA</span><span class="section-kicker-line"></span><span>O MUNDO POR TRÁS DA SKIN</span></div>
          <div class="lore-layout">
@@ -67,7 +68,7 @@
        </div>
      </section>
 
-     <section class="spotlight section-shell" id="spotlight" aria-labelledby="spotlight-heading">
+     <section class="spotlight section-shell scroll-reveal" id="spotlight" aria-labelledby="spotlight-heading">
        <div class="page-width">
          <div class="section-kicker"><span>03 / DENTRO DO JOGO</span><span class="section-kicker-line"></span><span>VISUAL & ANIMAÇÕES</span></div>
          <div class="spotlight-header"><div><p class="gold-overline">IN-GAME EXPERIENCE</p><h2 id="spotlight-heading">Veja a lenda <i>em movimento.</i></h2></div><p>Habilidades, partículas, modelo, animações e recall. Um vídeo específico para a skin que você escolheu — nunca uma compilação genérica.</p></div>
@@ -76,7 +77,7 @@
        </div>
      </section>
 
-     <section class="final-quote"><div class="page-width"><span class="quote-star">✦</span><blockquote>“Não importa a distância.<br/><i>Nunca me esquecerei de Ionia.</i>”</blockquote><p>— IRELIA, A DANÇARINA DAS LÂMINAS</p></div></section>
+     <section class="final-quote scroll-reveal"><div class="page-width"><span class="quote-star">✦</span><blockquote>“Não importa a distância.<br/><i>Nunca me esquecerei de Ionia.</i>”</blockquote><p>— IRELIA, A DANÇARINA DAS LÂMINAS</p></div></section>
    </main>
    <footer class="footer"><div class="page-width footer-inner"><div class="wordmark foot-wordmark"><span class="logo-sign">✧</span><span>THE BLADE <em>ARCHIVE</em><small>AN IRELIA FAN EXPERIENCE</small></span></div><p>Homenagem de fã não oficial, sem afiliação ou endosso da Riot Games. League of Legends, Irelia e suas artes são propriedade da Riot Games.</p><a href="#inicio">VOLTAR AO TOPO ↑</a></div></footer>
  </div>
