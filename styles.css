@@ -505,3 +505,16 @@ body.intro-active{overflow:hidden;}
 @media(prefers-reduced-motion:reduce) {
   .hero-gallery {transform:none!important;}
 }
+
+/* V5: animated splash art over the official static fallback. */
+.hero-figure .hero-motion-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:58% 33%;opacity:0;pointer-events:none;z-index:1;filter:saturate(1.06) contrast(1.04);mask-image:linear-gradient(0deg,transparent 0%,#000 14%,#000 99%);-webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 14%,#000 99%);transition:opacity .65s cubic-bezier(.2,.75,.2,1)}
+.hero-figure #hero-art{transition:opacity .6s cubic-bezier(.2,.75,.2,1)}
+.hero-figure.has-motion .hero-motion-video{opacity:1}
+.hero-figure.has-motion #hero-art{opacity:0}
+.hero-figure .figure-glint{z-index:2;pointer-events:none}
+.hero-figure.motion-fallback #hero-art{animation:splash-gentle-motion 14s ease-in-out infinite alternate;will-change:transform}
+#motion-credit{color:var(--accent-light);text-decoration:underline;text-decoration-color:rgba(var(--accent-rgb),.45);text-underline-offset:3px}
+#motion-credit[hidden]{display:none!important}
+@keyframes splash-gentle-motion{0%{transform:scale(1.01) translate3d(-.4%,0,0)}100%{transform:scale(1.085) translate3d(.7%,-.7%,0)}}
+@media(max-width:760px){.hero-figure .hero-motion-video{object-position:58% 35%}.hero-figure.motion-fallback #hero-art{animation-duration:18s}}
+@media(prefers-reduced-motion:reduce){.hero-figure.motion-fallback #hero-art{animation:none!important;transform:none!important}.hero-figure .hero-motion-video{display:none!important}}
