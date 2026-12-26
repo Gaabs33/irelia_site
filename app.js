@@ -27,6 +27,62 @@ const SKINS = [
 const byId = id => document.getElementById(id);
 const site = byId('site');
 const splash = (id) => `${CDN}${id}.jpg`;
+
+/* Verified matching MP4 live wallpapers for existing Riot splash arts.
+   Skins not present use a gentle animation of their exact Riot image. */
+const ANIMATED_SPLASHES = Object.freeze({
+  0:['6485','irelia'],
+  2:['5153','aviator-irelia'],
+  6:['4827','divine-sword-irelia'],
+  16:['6502','project-irelia-lol'],
+  18:['1224','high-noon-irelia-lol'],
+  26:['4966','irelia-sentinel-of-light'],
+  37:['9497','mythmaker-irelia-lol'],
+  55:['7714','spirit-blossom-irelia-lol']
+});
+const motionVideo=byId('hero-video');
+const motionCredit=byId('motion-credit');
+const saveData=!!navigator.connection?.saveData;
+const poorConnection=/^(slow-2g|2g)$/.test(navigator.connection?.effectiveType||'');
+const allowMotionVideo=()=>!reduceMotion.matches&&!saveData&&!poorConnection;
+let heroVisible=true;
+function stopHeroMotion(){
+  motionVideo.pause();
+  motionVideo.removeAttribute('src');
+  motionVideo.removeAttribute('poster');
+  motionVideo.load();
+  byId('hero-figure').classList.remove('has-motion','motion-fallback');
+  motionCredit.hidden=true;
+}
+function updateHeroMotion(s,token){
+  if(token!==transitionToken)return;
+  const figure=byId('hero-figure'),asset=ANIMATED_SPLASHES[s.id];
+  figure.classList.remove('has-motion','motion-fallback');
+  if(!asset||!allowMotionVideo()){
+    motionCredit.hidden=true;
+    if(!reduceMotion.matches)figure.classList.add('motion-fallback');
+    return;
+  }
+  const [fileId,slug]=asset;
+  motionCredit.href='https://motionbgs.com/'+slug;
+  motionCredit.hidden=false;
+  motionVideo.poster=splash(s.id);
+  motionVideo.src='https://motionbgs.com/dl/hd/'+fileId+'/';
+  motionVideo.load();
+  motionVideo.addEventListener('loadeddata',()=>{
+    if(token!==transitionToken||getCurrent()!==s)return;
+    if(motionVideo.readyState<HTMLMediaElement.HAVE_CURRENT_DATA)return;
+    figure.classList.add('has-motion');
+    if(heroVisible)motionVideo.play().catch(()=>{figure.classList.remove('has-motion');figure.classList.add('motion-fallback')});
+  },{once:true});
+  motionVideo.addEventListener('error',()=>{
+    if(token!==transitionToken)return;
+    motionCredit.hidden=true;
+    figure.classList.remove('has-motion');
+    figure.classList.add('motion-fallback');
+  },{once:true});
+}
+
 const thumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const $rail = byId('skin-strip');
 let current = 6;
@@ -94,6 +150,7 @@ function selectSkin(index,{scroll=true}={}){
    else $rail.scrollLeft = targetX;
  }
  const figure=byId('hero-figure'),lore=byId('lore-image'),blur=byId('scene-blur');
+ stopHeroMotion();
  figure.classList.add('is-changing');lore.classList.add('is-changing');
  // Small staggered entrance for copy; never animate if the visitor opts out.
  if(!reduceMotion.matches){
@@ -108,6 +165,7 @@ function selectSkin(index,{scroll=true}={}){
    byId('hero-art').src=splash(s.id);
    lore.src=splash(s.id);lore.alt=`Splash art de ${s.name}`;
    blur.style.backgroundImage=`url("${splash(s.id)}")`;
+   updateHeroMotion(s,token);
    window.requestAnimationFrame(()=>{
      figure.classList.remove('is-changing');lore.classList.remove('is-changing');
      blur.classList.remove('is-transitioning');
@@ -115,7 +173,7 @@ function selectSkin(index,{scroll=true}={}){
    });
  };
  nextImage.onload=apply;
- nextImage.onerror=()=>{if(token===transitionToken){figure.classList.remove('is-changing');lore.classList.remove('is-changing');blur.classList.remove('is-transitioning')}};
+ nextImage.onerror=()=>{if(token===transitionToken){figure.classList.remove('is-changing');lore.classList.remove('is-changing');blur.classList.remove('is-transitioning');updateHeroMotion(s,token)}};
  nextImage.src=splash(s.id);
  if(nextImage.complete&&nextImage.naturalWidth>0)apply();
 }
@@ -144,6 +202,14 @@ buildRail();selectSkin(current,{scroll:false});
 // Subtle pointer-driven motion in the hero. The blur remains a background,
 // while the sharp illustration reacts independently above it.
 const hero=byId('inicio');
+if(hero&&'IntersectionObserver' in window){
+ new IntersectionObserver(([entry])=>{
+  heroVisible=entry.isIntersecting;
+  if(!heroVisible)motionVideo.pause();
+  else if(byId('hero-figure').classList.contains('has-motion')&&allowMotionVideo())motionVideo.play().catch(()=>{});
+ },{threshold:0}).observe(hero);
+}
+reduceMotion.addEventListener?.('change',()=>{stopHeroMotion();updateHeroMotion(getCurrent(),transitionToken)});
 if(hero && !reduceMotion.matches && window.matchMedia('(pointer: fine)').matches){
   let frame=0;
   hero.addEventListener('pointermove',event=>{
