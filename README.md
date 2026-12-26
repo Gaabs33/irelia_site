@@ -1,18 +1,21 @@
-# IRELIA · The Blade Archive
+# IRELIA — The Blade Archive
 
-Landing page de fã não oficial de League of Legends, dedicada às skins da Irelia.
+Uma experiência de fã (não oficial) dedicada aos visuais da Irelia, de **League of Legends**.
 
-## Recursos
+## Versão 3 — Galeria cinematográfica
 
-- 17 visuais oficiais (original + 16 skins), **sem cromas**. As versões Prestígio de 2019 e 2022 são listadas separadamente por serem skins distintas.
-- Interface dinâmica por skin: paleta de cores, splash art em primeiro plano e fundo ampliado/desfocado.
-- História/sinopse editorial, raridade, preço de referência em RP e disponibilidade histórica.
-- Spotlight **individual** por skin, carregado sob demanda com player do YouTube. Ao trocar de skin, o vídeo anterior é desmontado.
-- Layout adaptável para mobile e desktop, com suporte a navegação por teclado e preferência por movimento reduzido.
+- **Seleção integrada à cena**: o carrossel de skins fica sobre a splash art principal; não há um catálogo distante em outra seção.
+- **Arte em camadas**: a imagem nítida da skin fica em primeiro plano, enquanto uma segunda versão da mesma arte é ampliada e desfocada no fundo.
+- **Tema dinâmico por skin**: cores e iluminação mudam no hero, cabeçalho, botões, galeria, história, seção de spotlight e rodapé.
+- **Animações discretas**: transições de imagens, entrada do seletor, partículas estilizadas, parallax com ponteiro em desktop e revelação suave das seções ao rolar.
+- **Acessibilidade**: navegação por teclado, feedback da seleção, suporte a `prefers-reduced-motion` e carrossel rolável em telas pequenas.
+- **17 visuais individuais**, sem cromas; as versões Prestígio realmente distintas são mantidas.
+- **História e dados por visual**: sinopses editoriais, preços históricos/de referência em RP, classificação e disponibilidade informativa.
+- **Spotlights individuais**: o vídeo do YouTube muda de acordo com a skin selecionada. Quando o visitante troca a skin, o vídeo anterior é desmontado.
 
-## Rodar localmente
+## Executar localmente
 
-O projeto não exige build ou instalações. Sirva a pasta usando um servidor estático, por exemplo:
+Este é um site estático. Abra `index.html` a partir de um servidor HTTP local, por exemplo:
 
 ```bash
 python -m http.server 8080
@@ -20,17 +23,14 @@ python -m http.server 8080
 
 Acesse `http://localhost:8080`.
 
-## Arquivos
+## Estrutura
 
-- `index.html`: estrutura semântica
-- `styles.css`: estilos, motion, responsividade
-- `app.js`: catálogo editorial e seleção de skin, arte, preços e vídeos
+- `index.html`: estrutura da página.
+- `styles.css`: estilos responsivos e sistema visual dinâmico.
+- `app.js`: lista de skins, troca de tema, navegação e reprodução individual.
 
-## Fontes e observações
+## Fontes e avisos
 
-- Artes: Riot Games — Data Dragon.
-- Valores de RP e disponibilidade: valores de referência para consulta, não vinculados à loja em tempo real. Skins de Prestígio e exclusivas não têm um preço fixo em RP.
-- Histórias: textos editoriais inspirados nos universos das skins, não transcrições oficiais.
-- Spotlight: links públicos para os vídeos individuais dos criadores SkinSpotlights, Riot Games e Azusa. Ao dar play, o visitante inicia uma incorporação do YouTube (`youtube-nocookie.com`).
+As splash arts são carregadas do CDN Data Dragon da Riot Games. Os preços de RP são **referências históricas**, não preços sincronizados com a loja do cliente; algumas skins de Prestígio não são vendidas por RP. As histórias são sinopses editoriais inspiradas nos universos das skins. Os vídeos pertencem aos criadores indicados nas páginas do YouTube e são incorporados por `youtube-nocookie.com` apenas após interação do visitante.
 
-Projeto de fã não oficial, sem vínculo, patrocínio ou endosso da Riot Games. League of Legends, Irelia e os recursos visuais pertencem à Riot Games.
+Projeto de fã não oficial, não afiliado nem endossado pela Riot Games. League of Legends, Irelia e os respectivos recursos visuais pertencem à Riot Games.
