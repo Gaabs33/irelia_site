@@ -1,22 +1,36 @@
-# IRELIA — The Blade Archive
+# IRELIA · The Blade Archive
 
-Uma experiência visual de fã dedicada às skins da Irelia, em português, com temas adaptáveis, coleção navegável, descrições editoriais, referência de preços em RP e links para demonstrações in-game.
+Landing page de fã não oficial de League of Legends, dedicada às skins da Irelia.
 
-## Executar
+## Recursos
 
-Site estático sem dependências de build. Abra `index.html` em um servidor local, por exemplo:
+- 17 visuais oficiais (original + 16 skins), **sem cromas**. As versões Prestígio de 2019 e 2022 são listadas separadamente por serem skins distintas.
+- Interface dinâmica por skin: paleta de cores, splash art em primeiro plano e fundo ampliado/desfocado.
+- História/sinopse editorial, raridade, preço de referência em RP e disponibilidade histórica.
+- Spotlight **individual** por skin, carregado sob demanda com player do YouTube. Ao trocar de skin, o vídeo anterior é desmontado.
+- Layout adaptável para mobile e desktop, com suporte a navegação por teclado e preferência por movimento reduzido.
+
+## Rodar localmente
+
+O projeto não exige build ou instalações. Sirva a pasta usando um servidor estático, por exemplo:
 
 ```bash
 python -m http.server 8080
 ```
 
-Depois visite http://localhost:8080.
+Acesse `http://localhost:8080`.
 
-## Dados e créditos
+## Arquivos
 
-- Splash arts e catálogo de skins: Riot Games / Data Dragon (busca automática da versão mais recente, com lista de contingência).
-- Preços: referências históricas, **não** atualizados automaticamente. Verifique a loja no cliente antes de comprar. Skins limitadas podem não ser adquiríveis com RP.
-- Histórias: sinopses editoriais e adaptações resumidas; não reproduzem os textos oficiais das biografias das skins.
-- Demonstrações: botão abre busca no YouTube por skin + SkinSpotlights; não reproduz vídeo sem permissão.
+- `index.html`: estrutura semântica
+- `styles.css`: estilos, motion, responsividade
+- `app.js`: catálogo editorial e seleção de skin, arte, preços e vídeos
 
-Este é um projeto de fã não oficial e não é afiliado à Riot Games. League of Legends e a arte pertencem à Riot Games.
+## Fontes e observações
+
+- Artes: Riot Games — Data Dragon.
+- Valores de RP e disponibilidade: valores de referência para consulta, não vinculados à loja em tempo real. Skins de Prestígio e exclusivas não têm um preço fixo em RP.
+- Histórias: textos editoriais inspirados nos universos das skins, não transcrições oficiais.
+- Spotlight: links públicos para os vídeos individuais dos criadores SkinSpotlights, Riot Games e Azusa. Ao dar play, o visitante inicia uma incorporação do YouTube (`youtube-nocookie.com`).
+
+Projeto de fã não oficial, sem vínculo, patrocínio ou endosso da Riot Games. League of Legends, Irelia e os recursos visuais pertencem à Riot Games.
